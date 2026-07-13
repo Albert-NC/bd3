@@ -1,0 +1,56 @@
+# Estructura y Componentes del Proyecto: tiendaPanDulce
+
+Este documento proporciona una descripción detallada de todas las partes que componen el proyecto, incluyendo la documentación, el código principal, los scripts de apoyo, los datos y los archivos de configuración.
+
+---
+
+## 1. Código Principal
+
+El núcleo del sistema está compuesto por dos aplicaciones de Python:
+
+*   **[importador.py](file:///home/cazil/proyectos/bd3/importador.py)**: 
+    *   **Función**: Implementa el proceso ETL (Extracción, Transformación y Carga) para la ingesta masiva de datos en la base de datos MySQL.
+    *   **Detalles**: Define los esquemas y modelos de base de datos para 10 tablas usando SQLAlchemy. Lee el archivo CSV, realiza la limpieza de datos (gestión de nulos, formateo de fechas y horas, deduplicación) y carga los registros en lotes de 10,000 registros para optimizar el rendimiento.
+*   **[interfaz.py](file:///home/cazil/proyectos/bd3/interfaz.py)**:
+    *   **Función**: Interfaz gráfica de usuario (GUI) de escritorio para la administración y el Punto de Venta (POS).
+    *   **Detalles**: Construida con CustomTkinter. Cuenta con cuatro secciones principales:
+        1.  **Dashboard**: Muestra métricas clave en tiempo real (ingresos totales, número de ventas) y alertas de productos con bajo stock.
+        2.  **Ventas & Caja**: Terminal de venta interactiva que permite seleccionar un cliente, agregar productos a un carrito de compras virtual, seleccionar el tipo de pago, procesar la transacción actualizando automáticamente el stock y registrar la venta en la base de datos.
+        3.  **Inventario**: Tabla que lista los productos del catálogo con su respectivo stock y precio, permitiendo buscar, editar datos básicos y eliminar productos.
+        4.  **Relaciones & Top**: Sección de análisis que identifica tendencias de venta y asociaciones frecuentes.
+
+---
+
+## 2. Documentación y Diagramas
+
+El proyecto cuenta con documentación técnica detallada en formato Markdown y diagramas generados mediante PlantUML y Mermaid:
+
+*   **[explicacion.md](file:///home/cazil/proyectos/bd3/explicacion.md)**: Documento general que contiene:
+    *   Diagrama de flujo del importador en Mermaid y PlantUML.
+    *   Seudocódigo estructurado del algoritmo ETL.
+    *   Código PlantUML del Diagrama de Entidad-Relación (MER) físico con sus 10 tablas.
+    *   Diagrama de bloques del pipeline ETL.
+*   **[seudocodigo_algoritmo.md](file:///home/cazil/proyectos/bd3/seudocodigo_algoritmo.md)**: Descripción detallada paso a paso del algoritmo de ingesta implementado en `importador.py`, redactado en español estructurado.
+*   **[diagramas_uml.md](file:///home/cazil/proyectos/bd3/diagramas_uml.md)**: Código PlantUML de los diagramas que segmentan la arquitectura del ETL en tres fases principales: Extracción, Transformación y Carga.
+*   **[transformacion_uml.md](file:///home/cazil/proyectos/bd3/transformacion_uml.md)**: Detalle del flujo lógico de los 5 pasos del proceso de transformación (Selección de columnas, Tratamiento de nulos, Formateo de fecha/hora, Tratamiento de duplicados y Adaptabilidad para transacciones repetidas). Cada paso incluye su diagrama de actividad en PlantUML.
+*   **[seudocodigo.md](file:///home/cazil/proyectos/bd3/seudocodigo.md)**: Código PlantUML que genera el diagrama de actividad de la lógica general del importador.
+*   **[seudocodigo.pdf](file:///home/cazil/proyectos/bd3/seudocodigo.pdf)**: Versión en formato PDF del diagrama de actividad generado a partir de `seudocodigo.md`.
+*   **[mer.jpeg](file:///home/cazil/proyectos/bd3/mer.jpeg)**: Imagen del Modelo de Entidad-Relación de la base de datos.
+
+---
+
+## 3. Scripts Auxiliares
+
+*   **[limpiar_base_datos.py](file:///home/cazil/proyectos/bd3/limpiar_base_datos.py)**:
+    *   **Función**: Elimina los datos de prueba de las tablas operacionales (ventas, detalles, pagos, clientes y productos) en la base de datos MySQL, preservando los catálogos base para habilitar un reinicio limpio del sistema.
+*   **[generador_pdf.py](file:///home/cazil/proyectos/bd3/generador_pdf.py)**:
+    *   **Función**: Script que lee `seudocodigo.md`, envía el código PlantUML al servidor oficial para su renderización, descarga el archivo de imagen temporal y lo compila en el PDF `seudocodigo.pdf`.
+
+---
+
+## 4. Configuración y Datos
+
+*   **.env**: Archivo de configuración que contiene las variables de entorno para establecer la conexión a la base de datos MySQL y especificar la ruta del archivo CSV de origen:
+    *   `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`.
+    *   `CSV_FILE_PATH`.
+*   **datostiendas.csv**: Conjunto de datos en formato CSV que contiene las transacciones de ventas brutas que se extraen, limpian y cargan en el sistema.

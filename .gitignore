@@ -1,0 +1,32 @@
+# Entorno Virtual
+.venv/
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Variables de Entorno y Secretos
+.env
+
+# Archivos de datos grandes (CSV/Excel)
+*.csv
+*.xlsx
+*.xls
+*.db
+*.sqlite
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Logs
+*.log
